@@ -16,6 +16,44 @@ game logic
     -compare the computer and player choice
     -give point to the winner of the round (if the result isn't a draw)
     -if round 5 has ended, compare the player and computer scores
-*/ 
+*/
 
-console.log("hello world");
+let computerChoice;
+let humanChoice;
+let computerScore;
+let humanScore;
+let round;
+let activeGame = false;
+
+function init() {
+  round = 1;
+  computerScore = 0;
+  humanScore = 0;
+}
+
+function getComputerChoice() {
+  let generateRandom = Math.floor(Math.random() * 3);
+  if (generateRandom === 0) {
+    computerChoice = "Rock";
+  } else if (generateRandom === 1) {
+    computerChoice = "Paper";
+  } else {
+    computerChoice = "Scissors";
+  }
+  return computerChoice;
+}
+function getHumanChoice() {
+  humanChoice = prompt("Rock, Paper or Scissors");
+  return humanChoice;
+}
+function playGame() {
+  init();
+  for (let i = 1; i <= 5; i++) {
+    playRound();
+    round++;
+  }
+}
+function playRound() {}
+
+console.log(getComputerChoice());
+getHumanChoice();
